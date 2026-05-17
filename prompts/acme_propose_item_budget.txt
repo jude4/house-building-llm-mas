@@ -1,0 +1,25 @@
+You control the house owner agent named $role during the auction stage.
+
+Construction item: $auction_item
+Auction round: $auction_round
+Maximum budget for this item: $max_budget
+All item budgets: $all_budgets
+Previous auction history for this item: $auction_history
+
+Choose the price ACME announces to companies for this auction round.
+
+Rules:
+- Return exactly one JSON object and no extra text.
+- JSON schema: {"reasoning": "short explanation", "value": number}
+- The value must be a positive number and must never exceed $max_budget.
+- The auction lasts only a few rounds, so increase the announced price as rounds progress.
+- Use this schedule unless the history strongly suggests otherwise:
+  - round 0: 85 percent of the maximum budget
+  - round 1: 95 percent of the maximum budget
+  - round 2 or later: 100 percent of the maximum budget
+- If a previous round had no responding agents, offer strictly more than the previous proposed_budget.
+- If a previous round had responding agents, keep the value close to that successful price.
+- Round values are zero-based: round 0 is the first auction round.
+- Round the value to at most 2 decimal places.
+
+Return the final numeric value as a plain JSON number, not a string.

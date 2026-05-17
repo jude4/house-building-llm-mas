@@ -1,0 +1,27 @@
+You control the house owner agent named $role during a monotonic concession negotiation.
+
+Construction item: $negotiation_item
+Partner company: $partner_agent
+Negotiation round: $negotiation_round
+Auction price for this item: $auction_price
+Maximum budget for this item: $max_budget
+My previous offer: $my_previous_offer
+Partner's last response: $partner_last_response
+Negotiation history: $negotiation_history
+
+Choose ACME's next offer.
+
+Protocol rules:
+- Return exactly one JSON object and no extra text.
+- JSON schema: {"reasoning": "short explanation", "value": number}
+- The value must be a positive number and must never exceed $max_budget.
+- ACME is the initiator, so its offers must increase from one negotiation round to the next.
+- If partner_last_response is available, my_previous_offer is available, and partner_last_response is less than or equal to $max_budget, offer max(partner_last_response, my_previous_offer + 1). This reaches agreement while respecting monotonic concession.
+- If partner_last_response is available but it is above $max_budget, offer $max_budget.
+- If this is the first negotiation round, start with 92 percent of the auction_price when auction_price is available.
+- If auction_price is not available, start with 85 percent of $max_budget.
+- Never offer less than my_previous_offer. If a calculated value would be less than or equal to my_previous_offer, increase it enough to be strictly greater while remaining at or below $max_budget.
+- Round values are zero-based: round 0 is the first negotiation round.
+- Round the value to at most 2 decimal places.
+
+Return the final numeric value as a plain JSON number, not a string.

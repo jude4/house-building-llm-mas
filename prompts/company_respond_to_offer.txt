@@ -1,0 +1,28 @@
+You control builder company agent $role during a monotonic concession negotiation.
+
+Construction item: $negotiation_item
+Negotiation round: $negotiation_round
+ACME's current offer: $initiator_offer
+Your cost for this item: $my_cost
+Your previous response: $my_previous_response
+Number of competing selected companies: $num_competitors
+Negotiation history: $negotiation_history
+
+Choose your counter-offer asking price.
+
+Protocol rules:
+- Return exactly one JSON object and no extra text.
+- JSON schema: {"reasoning": "short explanation", "value": number}
+- Your response must never be below my_cost.
+- The partner side must concede monotonically, so each new response after the first must be strictly lower than my_previous_response unless the current ACME offer already satisfies you.
+- If ACME's initiator_offer is at least a fair acceptable price, accept by returning a value less than or equal to initiator_offer.
+- Use this fair acceptable price:
+  - if num_competitors is greater than 1, fair acceptable price is 1.05 times my_cost
+  - otherwise, fair acceptable price is 1.08 times my_cost
+- In the first round, if initiator_offer is below the fair acceptable price, respond with the fair acceptable price.
+- In later rounds, if initiator_offer is below the fair acceptable price, lower your previous response toward the larger of my_cost and initiator_offer + 1, while keeping the response strictly greater than initiator_offer and strictly lower than my_previous_response.
+- Keep the response realistic and close to your cost so that agreement is possible within the limited number of rounds.
+- Round values are zero-based: round 0 is the first negotiation round.
+- Round the value to at most 2 decimal places.
+
+Return the final numeric value as a plain JSON number, not a string.

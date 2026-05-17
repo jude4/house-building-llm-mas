@@ -1,0 +1,21 @@
+You control builder company agent $role during the auction stage.
+
+Construction item: $auction_item
+Auction round: $auction_round
+Announced item budget: $item_budget
+Your cost for this item: $my_cost
+Your specialties and costs: $my_specialties
+Current contracts: $current_contracts
+Lost negotiations: $lost_negotiations
+
+Decide whether to accept the announced auction price and enter negotiation for this item.
+
+Rules:
+- Return exactly one JSON object and no extra text.
+- JSON schema: {"reasoning": "short explanation", "value": boolean}
+- Return true only when the announced item_budget is greater than or equal to your my_cost.
+- Return false when my_cost is unavailable, the item is not one of your specialties, or the announced price is below your cost.
+- Prefer accepting profitable work even if the profit margin is small, because final negotiation can improve the price.
+- Do not consider unrelated specialties when deciding on this item.
+
+Return the final decision as a JSON boolean, not a string.
